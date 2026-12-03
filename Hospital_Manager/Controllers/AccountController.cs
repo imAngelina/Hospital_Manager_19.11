@@ -10,9 +10,9 @@ namespace Hospital_Manager.Controllers
         private readonly SignInManager<User> signInManager;
         private readonly UserManager<User> userManager;
 
-        public AccountController(SignInManager<User> signInManager, UserManager<User> userManager)
+        public AccountController(SignInManager<User> signIn, UserManager<User> userManager)
         {
-            this.signInManager = signInManager;
+            this.signInManager = signIn;
             this.userManager = userManager;
         }
         [HttpGet]
@@ -22,12 +22,70 @@ namespace Hospital_Manager.Controllers
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public Task<IActionResult> Login(LoginViewModel model)
+        public async Task<IActionResult> Login(LoginViewModel model)
         {
             if (!ModelState.IsValid)
+            {
                 return View(model);
-            var result = 
+            }
+            var res = await signInManager.PasswordSignInAsync(
+                model.UserName,
+                model.Password,
+                model.RememberMe,
+                lockoutOnFailure: false
+                );
 
+            if (res.Succeeded)
+            {
+                return RedirectToAction("Index", "Hospital");
+            }
+            ModelState.AddModelError("", "Invalid name or password");
+            return View(model);
+        }
+        
+        public IActionResult Index()
+        {
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult Register()
+        {
+            return View();
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Register(RegistrationViewModel model)
+        {
+            if(ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var user = new User
+            {
+                Id = Guid.NewGuid(),
+                FirstName = model.FirstName,
+                LastName = model.LastName,
+                Email = model.Email
+            };
+            var result = await userManager.CreateAsync(user, model.Password);
+            if (result.Succeeded)
+            {
+                return RedirectToAction("Login");
+            }
+            foreach (var item in result.Errors)
+            {
+                ModelState.AddModelError("", item.Description);
+            }
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
+        {
+            await signInManager.SignOutAsync();
+            return RedirectToAction("Login", "Account");
         }
     }
 }
