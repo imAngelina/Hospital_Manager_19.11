@@ -57,13 +57,14 @@ namespace Hospital_Manager.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegistrationViewModel model)
         {
-            if(ModelState.IsValid)
+            if(!ModelState.IsValid)
             {
                 return View(model);
             }
             var user = new User
             {
                 Id = Guid.NewGuid(),
+                UserName=model.Username,
                 FirstName = model.FirstName,
                 LastName = model.LastName,
                 Email = model.Email
