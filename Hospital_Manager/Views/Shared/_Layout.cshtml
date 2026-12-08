@@ -47,7 +47,7 @@
                                 Patients
                             </a>
                         </li>
-                        <li class="nav-item">
+                        @* <li class="nav-item">
                             <a class="nav-link text-dark"
                                asp-controller="Account"
                                asp-action="Login">
@@ -60,8 +60,10 @@
                                asp-action="Register">
                                 Registration
                             </a>
-                        </li>
+                        </li> *@
+                        
                     </ul>
+                    <partial name="_LoginPartial" />
                 </div>
             </div>
         </nav>
