@@ -5,9 +5,10 @@ using HospitalManagerServices.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-
+using Microsoft.AspNetCore.Authorization;
 namespace Hospital_Manager.Controllers
 {
+    [[Authorize(Roles ="Admin, Doctor")]
     public class PatientController : Controller
     {
         private readonly IPatientService ps;
