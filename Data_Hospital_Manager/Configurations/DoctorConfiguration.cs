@@ -31,7 +31,8 @@ namespace Data_Hospital_Manager.Configurations
          Specialty = "Cardiology",
          Email = "ivan@hospital.bg",
          PhoneNumber = "0888111111",
-         HospitalId = 1
+         HospitalId = 1,
+         IsAccepted = true
      },
      new Doctor
      {
@@ -41,7 +42,8 @@ namespace Data_Hospital_Manager.Configurations
          Specialty = "Neurology",
          Email = "maria@hospital.bg",
          PhoneNumber = "0888222222",
-         HospitalId = 1
+         HospitalId = 1,
+         IsAccepted = true
      },
      new Doctor
      {
@@ -51,7 +53,8 @@ namespace Data_Hospital_Manager.Configurations
          Specialty = "Surgery",
          Email = "georgi@hospital.bg",
          PhoneNumber = "0888333333",
-         HospitalId = 2
+         HospitalId = 2,
+         IsAccepted = true
      }
  );
         }

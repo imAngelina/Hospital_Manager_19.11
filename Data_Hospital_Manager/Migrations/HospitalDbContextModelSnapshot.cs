@@ -42,6 +42,9 @@ namespace Data_Hospital_Manager.Migrations
                     b.Property<int>("HospitalId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsAccepted")
+                        .HasColumnType("bit");
+
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -76,6 +79,7 @@ namespace Data_Hospital_Manager.Migrations
                             Email = "ivan@hospital.bg",
                             FirstName = "Ivan",
                             HospitalId = 1,
+                            IsAccepted = true,
                             LastName = "Petrov",
                             PhoneNumber = "0888111111",
                             Specialty = "Cardiology"
@@ -86,6 +90,7 @@ namespace Data_Hospital_Manager.Migrations
                             Email = "maria@hospital.bg",
                             FirstName = "Maria",
                             HospitalId = 1,
+                            IsAccepted = true,
                             LastName = "Ivanova",
                             PhoneNumber = "0888222222",
                             Specialty = "Neurology"
@@ -96,6 +101,7 @@ namespace Data_Hospital_Manager.Migrations
                             Email = "georgi@hospital.bg",
                             FirstName = "Georgi",
                             HospitalId = 2,
+                            IsAccepted = true,
                             LastName = "Dimitrov",
                             PhoneNumber = "0888333333",
                             Specialty = "Surgery"
