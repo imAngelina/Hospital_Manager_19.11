@@ -1,8 +1,10 @@
 ﻿using Data_Hospital_Manager.Entities;
 using Hospital_Manager.ViewModels.User;
+using HospitalManagerServices.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Hospital_Manager.Controllers
 {
@@ -10,11 +12,12 @@ namespace Hospital_Manager.Controllers
     {
         private readonly SignInManager<User> signInManager;
         private readonly UserManager<User> userManager;
-
-        public AccountController(SignInManager<User> signIn, UserManager<User> userManager)
+        private readonly IHospitalService hs;
+        public AccountController(SignInManager<User> signIn, UserManager<User> userManager, IHospitalService hs)
         {
             this.signInManager = signIn;
             this.userManager = userManager;
+            this.hs = hs;
         }
         [HttpGet]
         public IActionResult Login()
@@ -50,8 +53,9 @@ namespace Hospital_Manager.Controllers
         }
 
         [HttpGet]
-        public IActionResult Register()
+        public async Task<IActionResult> Register()
         {
+            await PopulateRegisterDropdowns();
             return View();
         }
         [HttpPost]
@@ -95,6 +99,12 @@ namespace Hospital_Manager.Controllers
         public IActionResult AccessDenied()
         {
             return View();
+        }
+
+
+        private async Task PopulateRegisterDropdowns()
+        {
+            ViewBag.Hospitals = new SelectList(await hs.GetAllHospitalsAsync(), "Id", "Name");
         }
     }
 }

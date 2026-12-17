@@ -7,7 +7,13 @@
 <h1>Doctors</h1>
 
 <p>
-    <a asp-action="Create">Create New Doctor</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create">Create New Doctor</a>
+    
+        <text>|</text>
+    }
+    
 </p>
 
 <div class="row mb-3">
@@ -64,7 +70,8 @@
         </tr>
     </thead>
 
-    <tbody id="doctorsTable">
+    <tbody id="doctorsTable" 
+        data-is-admin="@User.IsInRole("Admin").ToString().ToLower()">
         @foreach (var doctor in Model)
         {
             <tr>
@@ -81,20 +88,30 @@
                     @Html.DisplayFor(modelItem => doctor.HospitalName)
                 </td>
                 <td>
-                    <a asp-action="Edit"
-                       asp-route-id="@doctor.Id">
-                        Edit
-                    </a>
-                    |
+                    @if (User.IsInRole("Admin"))
+                    {
+                        
+                        <a asp-action="Edit"
+                           asp-route-id="@doctor.Id">
+                            Edit
+                        </a>
+
+                        <text>|</text>
+                    }
+                    
                     <a asp-action="Details"
                        asp-route-id="@doctor.Id">
                         Details
                     </a>
-                    |
-                    <a asp-action="Delete"
-                       asp-route-id="@doctor.Id">
-                        Delete
-                    </a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <text>|</text>
+                        <a asp-action="Delete"
+                           asp-route-id="@doctor.Id">
+                            Delete
+                        </a>
+                    }
+                    
                 </td>
             </tr>
         }

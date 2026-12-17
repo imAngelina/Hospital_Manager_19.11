@@ -44,6 +44,15 @@
         <span asp-validation-for="ConfirmedPassword" class="text-danger"></span>
     </div>
 
+    <div class="mb-3">
+        <label asp-for="Role">registration as </label>
+        <select asp-for="Role" class="form-select" id="roleSelect">
+            <option value="">choose role</option>
+            <option value="Patient">Patient</option>
+            <option value="Doctor">Doctor</option>
+        </select>
+        <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
     <button type="submit" class="btn btn-success">Register</button>
 
     <a asp-controller="Account" asp-action="Login" class="btn btn-secondary">Login</a>
