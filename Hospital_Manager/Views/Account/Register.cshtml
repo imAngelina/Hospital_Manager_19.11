@@ -53,6 +53,27 @@
         </select>
         <span asp-validation-for="Role" class="text-danger"></span>
     </div>
+
+    <div class="md-3">
+        <label asp-for="PhoneNumber">PhoneNumber</label>
+        <input asp-for="PhoneNumber" class="form-control" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+    <div id="doctorField" style="display:none">
+        <label asp-for="Specialty">Specialty</label>
+        <input asp-for="Specialty" class="form-control" />
+        <span asp-validation-for="Specialty" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="HospitalId">Hospital</label>
+        <select asp-for="HospitalId"
+                asp-items="ViewBag.Hospitals"
+                class="form-select">
+            <option value="">Choose Hospital</option>
+        </select>
+        <span asp-validation-for="HospitalId" class="text-danger"></span>
+    </div>
+
     <button type="submit" class="btn btn-success">Register</button>
 
     <a asp-controller="Account" asp-action="Login" class="btn btn-secondary">Login</a>
@@ -60,4 +81,7 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/Register.js"
+            asp-append-version="true"></script>
 }
