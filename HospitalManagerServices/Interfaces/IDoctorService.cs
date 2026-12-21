@@ -15,5 +15,6 @@ namespace HospitalManagerServices.Interfaces
         Task AddDoctorAsync(Doctor d);
         Task UpdateDoctorAsync(Doctor d);
         Task DeleteDoctorAsync(int id);
+        Task<Doctor?> GetDoctorByUserIdAsync(Guid userId);
     }
 }

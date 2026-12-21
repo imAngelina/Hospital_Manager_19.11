@@ -75,6 +75,9 @@ namespace HospitalManagerServices.Services
             return await new_context.Doctors.Include(x=>x.Hospital).Include(x=>x.DoctorsPatients).ThenInclude(x=>x.Patient).FirstOrDefaultAsync(x=>x.Id==id);
         }
 
-       
+        public async Task<Doctor?> GetDoctorByUserIdAsync(Guid userId)
+        {
+            return await new_context.Doctors.FirstOrDefaultAsync(x=>x.UserId==userId);
+        }
     }
 }
