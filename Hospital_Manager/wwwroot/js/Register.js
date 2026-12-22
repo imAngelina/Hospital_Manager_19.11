@@ -6,5 +6,5 @@ function toggleFields() {
         roleSelect.value === "Doctor" ? "block" : "none";
 }
 
-roleSelect.addEventListener("change", togglerFields);
-togglerFields();
+roleSelect.addEventListener("change", toggleFields);
+toggleFields();
