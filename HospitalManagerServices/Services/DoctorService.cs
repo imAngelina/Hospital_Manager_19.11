@@ -37,7 +37,10 @@ namespace HospitalManagerServices.Services
 
         public async Task<List<Doctor>> GetAllDoctorsAsync(string? search, string? speciality, string? sortOreder)
         {
-            var query = new_context.Doctors.Include(x => x.Hospital).Where(d => true);
+            IQueryable<Doctor> query = new_context.Doctors
+    .Include(d => d.Hospital)
+    .Where(d => d.IsAccepted);
+
 
             if (!string.IsNullOrWhiteSpace(search))
                 query = query.Where(h => h.FirstName.Contains(search) || h.LastName.Contains(search));
@@ -72,7 +75,7 @@ namespace HospitalManagerServices.Services
         }
         public async Task<Doctor?> GetDoctorDetailsAsync(int id)
         {
-            return await new_context.Doctors.Include(x=>x.Hospital).Include(x=>x.DoctorsPatients).ThenInclude(x=>x.Patient).FirstOrDefaultAsync(x=>x.Id==id);
+            return await new_context.Doctors.Include(x=>x.Hospital).Include(x=>x.DoctorsPatients).ThenInclude(x=>x.Patient).FirstOrDefaultAsync(x=>x.Id==id&&x.IsAccepted==true);
         }
 
         public async Task<Doctor?> GetDoctorByUserIdAsync(Guid userId)
